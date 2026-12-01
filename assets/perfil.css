@@ -1,0 +1,292 @@
+/* ==========================================================================
+   PERFIL.CSS - LAYOUT REVISADO COM BOTÃO MARROM ESTILIZADO
+   ========================================================================== */
+
+/* 1. IMPORTAÇÃO DE FONTES & RESET */
+@font-face {
+  font-family: 'Atlantic Cruise';
+  src: url('../fonts/AtlanticCruise.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'MADE Tommy Soft';
+  src: url('../fonts/MADETommySoft.ttf') format('truetype');
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #e2e2e2;
+  font-family: 'MADE Tommy Soft', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+/* 2. ESTRUTURA PRINCIPAL (CANVAS) */
+.canvas {
+  position: relative;
+  width: 1000px;
+  margin: 0 auto;
+}
+
+/* 3. BANNER SUPERIOR CINZA */
+.banner {
+  width: 100%;
+  height: 220px;
+  background-color: #e5e5e5;
+  border: 2px solid #604118;
+  border-bottom: none;
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.camera-icon svg {
+  width: 110px;
+  height: 110px;
+  stroke: #604118;
+  opacity: 0.85;
+}
+
+/* 4. FOTO DE PERFIL PESSOAL */
+.avatar-wrapper {
+  position: absolute;
+  top: 30px;
+  left: 20px;
+  width: 426px;
+  height: 340px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 4px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  z-index: 20;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 5. RETÂNGULO MARROM PRINCIPAL (#826143) */
+.main-card {
+  width: 100%;
+  background-color: #826143;
+  border-radius: 0 0 24px 24px;
+  padding: 25px 40px 40px 40px;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* 6. CABEÇALHO DO USUÁRIO */
+.user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-left: 460px;
+  margin-bottom: 20px;
+}
+
+.user-title {
+  color: #ffffff;
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 68px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.arrow-btn {
+  background: none;
+  border: none;
+  color: #2b1404;
+  font-size: 38px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.arrow-btn:hover {
+  transform: translateX(4px);
+}
+
+/* 7. BADGE "DATA DE ENTRADA" */
+.date-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 460px;
+  margin-bottom: 45px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding-left: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.date-label {
+  color: #2b1404;
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 22px;
+  margin-right: 15px;
+  white-space: nowrap;
+}
+
+.date-value {
+  background-color: #2b1404;
+  color: #ffffff;
+  padding: 8px 25px;
+  border-radius: 10px;
+  font-family: 'MADE Tommy Soft', sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* 8. GRID DE CONTEÚDO */
+.content-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 35px;
+  margin-top: 10px;
+}
+
+/* 9. SEÇÃO ESQUERDA: DESCRIÇÃO */
+.description-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.tag-title {
+  display: inline-block;
+  background-color: #2b1404;
+  color: #ffffff;
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 34px;
+  padding: 6px 32px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.description-text {
+  color: #ffffff;
+  font-family: 'MADE Tommy Soft', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+/* 10. SEÇÃO DIREITA: CONVERSAS RECENTES */
+.chats-section {
+  width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.chats-title {
+  color: #ffffff;
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 32px;
+  font-weight: normal;
+  width: 100%;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.person-card {
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 22px;
+  padding: 22px 25px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 20px;
+}
+
+.person-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.person-avatar {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #826143;
+}
+
+.person-name {
+  color: #2b1404;
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 30px;
+}
+
+.person-text {
+  color: #555555;
+  font-family: 'MADE Tommy Soft', sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: justify;
+}
+
+/* 11. BOTÃO CONVERSAR (ESTILO ADAPTADO PARA PALETA MARROM) */
+.btn-chat {
+  --btn-bg-1: #4a280e; /* Marrom escuro intermediário */
+  --btn-bg-2: #2b1404; /* Marrom bem escuro (paleta do projeto) */
+  --btn-bg-color: #ffffff;
+  
+  cursor: pointer;
+  padding: 0.7em 1.6em;
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 28px;
+  font-weight: 500;
+  transition: 0.8s;
+  background-size: 280% auto;
+  background-image: linear-gradient(
+    325deg,
+    var(--btn-bg-2) 0%,
+    var(--btn-bg-1) 55%,
+    var(--btn-bg-2) 90%
+  );
+  border: none;
+  border-radius: 14px;
+  color: var(--btn-bg-color);
+  box-shadow:
+    0px 0px 18px rgba(43, 20, 4, 0.4),
+    0px 5px 5px -1px rgba(43, 20, 4, 0.3),
+    inset 3px 3px 6px rgba(130, 97, 67, 0.5),
+    inset -3px -3px 6px rgba(15, 6, 1, 0.6);
+}
+
+.btn-chat:hover {
+  background-position: right top;
+}
+
+.btn-chat:is(:focus, :focus-visible, :active) {
+  outline: none;
+  box-shadow:
+    0 0 0 3px var(--btn-bg-color),
+    0 0 0 6px var(--btn-bg-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-chat {
+    transition: linear;
+  }
+}

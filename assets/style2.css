@@ -1,0 +1,353 @@
+@font-face {
+  font-family: 'Atlantic Cruise';
+  src: local('Atlantic Cruise');
+}
+
+@font-face {
+  font-family: 'MADE Tommy Soft';
+  src: local('MADE Tommy Soft');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #EFEEF0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Espaçamento aumentado para empurrar a silhueta mais para a esquerda */
+.container {
+  display: flex;
+  align-items: center;
+  gap: 130px;
+  position: relative;
+}
+
+.silhueta {
+  width: 384px;
+  height: 488px;
+  object-fit: contain;
+}
+
+.caixa-login {
+  width: 656px;
+  height: 688px;
+  background-color: #826143;
+  border-radius: 18px;
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+.caixa-login h1 {
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 65px;
+  color: #EFEEF0;
+  text-align: center;
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input {
+  width: 100%;
+  height: 65px;
+  background-color: #EFEEF0;
+  border: 2px solid #a5a5a5;
+  border-radius: 3px;
+  padding: 0 20px;
+  font-family: 'MADE Tommy Soft', sans-serif;
+  font-size: 34px;
+  color: #757575;
+  margin-bottom: 25px;
+  outline: none;
+  text-transform: uppercase;
+}
+
+input::placeholder {
+  color: #939393;
+}
+
+.link {
+  font-family: 'MADE Tommy Soft', sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  color: #EFEEF0;
+  text-decoration: underline;
+  margin-bottom: 25px;
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+/* Botão reposicionado mais para baixo */
+button {
+  width: 220px;
+  height: 65px;
+  background-color: #808285;
+  color: #EFEEF0;
+  border: 2px solid #D1D3D4;
+  border-radius: 12px;
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 42px;
+  cursor: pointer;
+  margin-top: 50px;
+  margin-bottom: 20px;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #6d6e71;
+}
+
+.logo2 {
+  width: 138px;
+  height: 151px;
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  object-fit: contain;
+}
+
+/* --- TELA DE CADASTRO --- */
+
+.caixa-cadastro {
+  width: 950px;
+  height: 560px;
+  background-color: #826143;
+  border-radius: 18px;
+  padding: 40px 50px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.caixa-cadastro h1 {
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 65px;
+  color: #EFEEF0;
+  text-align: center;
+  font-weight: normal;
+  margin-bottom: 30px;
+}
+
+/* Organização em colunas */
+.linha {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.caixa-cadastro input {
+  margin-bottom: 0;
+  text-transform: none;
+  font-size: 28px;
+}
+
+.input-full {
+  width: 100%;
+}
+
+.input-maior {
+  flex: 3;
+}
+
+.input-menor {
+  flex: 1;
+}
+
+.linha input[type="password"] {
+  flex: 1;
+}
+
+/* Botão Cadastrar Centralizado */
+.area-botao {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.btn-cadastrar {
+  width: 260px;
+  height: 60px;
+  background-color: #523B27;
+  color: #EFEEF0;
+  border: 2px solid #6e5138;
+  border-radius: 12px;
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 38px;
+  cursor: pointer;
+  margin: 0;
+  transition: background-color 0.2s;
+}
+
+.btn-cadastrar:hover {
+  background-color: #3e2b1c;
+}
+
+.link-voltar{
+  font-family: 'MADE Tommy Soft', sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  color: #EFEEF0;
+  text-decoration: underline;
+  margin-bottom: 25px;
+  align-self: flex-start;
+  cursor: pointer;
+  display: block;
+  width: fit-content;
+  margin: 15px auto 0 auto; /* Centraliza horizontalmente e dá um espaço em cima */
+  color: #ffffff;
+  text-decoration: none;
+}
+
+
+
+/*-------------------------
+
+/* --- TELA DE RECUPERAÇÃO DE SENHA --- */
+
+.container-recuperar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo-topo {
+  width: 140px;
+  height: auto;
+  margin-bottom: 25px;
+  object-fit: contain;
+}
+
+.texto-instrucao {
+  font-family: 'MADE Tommy Soft', sans-serif;
+  font-size: 26px;
+  color: #2b2b2b;
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 30px;
+}
+
+.caixa-recuperar {
+  width: 550px;
+  height: 320px;
+  background-color: #826143;
+  border-radius: 18px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.caixa-recuperar form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.caixa-recuperar input {
+  width: 100%;
+  height: 60px;
+  margin-bottom: 35px;
+}
+
+.caixa-recuperar button {
+  width: 180px;
+  height: 55px;
+  font-size: 32px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+
+/* --- CÓDIGO DE VERIFICAÇÃO --- */
+
+.inputs-codigo {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.inputs-codigo input {
+  width: 65px;
+  height: 65px;
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+.link-reenviar {
+  font-family: 'MADE Tommy Soft', sans-serif;
+  font-size: 16px;
+  color: #EFEEF0;
+  text-decoration: underline;
+  align-self: flex-start;
+  margin-bottom: 30px;
+  cursor: pointer;
+}
+
+.btn-avancar-codigo {
+  align-self: center;
+}
+
+
+/* --- REDEFINIR SENHA --- */
+
+.caixa-redefinir {
+  width: 550px;
+  height: 420px;
+  background-color: #826143;
+  border-radius: 18px;
+  padding: 35px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.caixa-redefinir form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grupo-input {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.grupo-input label {
+  font-family: 'MADE Tommy Soft', sans-serif;
+  font-size: 24px;
+  color: #EFEEF0;
+  margin-bottom: 6px;
+}
+
+.grupo-input input {
+  width: 100%;
+  height: 55px;
+  margin-bottom: 0;
+}
+
+.btn-redefinir {
+  width: 180px;
+  height: 70px;
+  font-size: 26px;
+  line-height: 1.1;
+  align-self: center;
+  margin-top: 10px;
+  padding: 5px 0;
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Recuperar Senha</title>
+  <link rel="stylesheet" href="../assets/style2.css">
+  <style>
+    /* Pequeno ajuste opcional para a mensagem de feedback não quebrar o layout */
+    .mensagem-feedback {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: center;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-recuperar">
+    <!-- Logo do topo -->
+    <img src="../imgs/logo2.png.png" class="logo-topo" alt="Sherbots Holmes Logo">
+
+    <!-- Texto explicativo -->
+    <p class="texto-instrucao">
+      Informe o e-mail para recuperar sua<br>senha.
+    </p>
+
+    <!-- Caixa Marrom -->
+    <div class="caixa-recuperar">
+      <form id="formRecuperar">
+        <input type="email" id="emailInput" placeholder="EMAIL" required>
+        <button type="submit">AVANÇAR</button>
+      </form>
+
+      <div class="link-voltar">
+        <a href="login.php">Voltar</a>
+      </div>
+      
+      <!-- Mensagem de feedback dinâmica -->
+      <p id="mensagemFeedback" class="mensagem-feedback" style="color: white;"></p>
+    </div>
+  </div>
+
+  <!-- Script JavaScript Integrado -->
+  <script>
+    const form = document.getElementById('formRecuperar');
+    const emailInput = document.getElementById('emailInput');
+    const mensagemFeedback = document.getElementById('mensagemFeedback');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault(); // Evita recarregar a página
+      
+      const email = emailInput.value;
+      mensagemFeedback.style.color = "#ffffff";
+      mensagemFeedback.textContent = "Verificando e-mail...";
+
+      try {
+        // Faz a requisição para o arquivo PHP na pasta backend
+        const resposta = await fetch('../enviar_codigo.php', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email: email })
+        });
+
+        const resultado = await resposta.json();
+
+        if (resposta.ok) {
+          mensagemFeedback.style.color = "#7afa7a"; // Verde sucesso
+          mensagemFeedback.textContent = resultado.mensagem || "Código de 5 dígitos enviado com sucesso!";
+          
+          // Se quiser redirecionar o usuário para a tela de digitar o código após 3 segundos:
+          // setTimeout(() => {
+          //   window.location.href = "verificar_codigo.html?email=" + encodeURIComponent(email);
+          // }, 3000);
+
+        } else {
+          mensagemFeedback.style.color = "#ff7a7a"; // Vermelho erro
+          mensagemFeedback.textContent = resultado.erro || "E-mail não encontrado no sistema.";
+        }
+      } catch (error) {
+        mensagemFeedback.style.color = "#ff7a7a";
+        mensagemFeedback.textContent = "Erro de conexão com o servidor.";
+      }
+    });
+  </script>
+
+</body>
+</html>

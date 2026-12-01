@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificação de Código</title>
+    <link rel="stylesheet" href="../assets/style2.css">
+    <style>
+    /* Estilo para a mensagem de erro que não estava no CSS original */
+    .mensagem-erro {
+        font-family: 'MADE Tommy Soft', sans-serif;
+        font-size: 18px;
+        font-weight: bold;
+        color: #ff4d4d;
+        margin-top: 15px;
+        text-align: center;
+        min-height: 24px;
+        visibility: hidden;
+    }
+
+    .mensagem-erro.visivel {
+        visibility: visible;
+    }
+    </style>
+</head>
+<body>
+
+    <div class="container-recuperar">
+    <!-- LOGO DO TOPO -->
+        <img src="../imgs/logo2.png.png" class="logo-topo" alt="Sherbots Holmes Logo">  
+
+    <!-- INSTRUÇÃO -->
+    <p class="texto-instrucao">
+        Acabamos de enviar um código para<br>seu e-mail
+    </p>
+
+    <!-- CAIXA DE RECUPERAÇÃO / VERIFICAÇÃO -->
+    <div class="caixa-recuperar">
+        <form id="otpForm" onsubmit="validarCodigo(event)">
+        <!-- CAMPOS DO CÓDIGO -->
+        <div class="inputs-codigo">
+            <input type="text" maxlength="1" pattern="[0-9]*" inputmode="numeric" class="otp-input" required autofocus>
+            <input type="text" maxlength="1" pattern="[0-9]*" inputmode="numeric" class="otp-input" required>
+            <input type="text" maxlength="1" pattern="[0-9]*" inputmode="numeric" class="otp-input" required>
+            <input type="text" maxlength="1" pattern="[0-9]*" inputmode="numeric" class="otp-input" required>
+            <input type="text" maxlength="1" pattern="[0-9]*" inputmode="numeric" class="otp-input" required>
+        </div>
+
+        <!-- LINK PARA REENVIAR (RETORNA PARA RECUPERAR.HTML) -->
+        <a href="recuperar.html" class="link-reenviar">Reenviar código</a>
+
+        <!-- BOTÃO AVANÇAR -->
+        <button type="submit" class="btn-avancar-codigo">AVANÇAR</button>
+
+        <!-- MENSAGEM DE ERRO (ABAIXO DO BOTÃO) -->
+        <div id="mensagemErro" class="mensagem-erro">Código inválido!</div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const inputs = document.querySelectorAll('.otp-input');
+    const mensagemErro = document.getElementById('mensagemErro');
+    const CODIGO_CORRETO = "12345"; // Código de teste para validação
+
+    inputs.forEach((input, index) => {
+      // Avança para o próximo campo ou volta com Backspace
+    input.addEventListener('keyup', (e) => {
+        esconderErro();
+        const currentInput = input;
+        const nextInput = inputs[index + 1];
+        const prevInput = inputs[index - 1];
+
+        if (currentInput.value.length > 1) {
+            currentInput.value = currentInput.value.slice(0, 1);
+        }
+
+        if (nextInput && currentInput.value !== "") {
+            nextInput.focus();
+        }
+
+        if (e.key === "Backspace") {
+            if (prevInput && currentInput.value === "") {
+            prevInput.focus();
+        }
+        }
+    });
+
+      // Suporte Ctrl+V Ao código completo
+    input.addEventListener('paste', (e) => {
+        esconderErro();
+        e.preventDefault();
+        const pasteData = e.clipboardData.getData('text').trim().slice(0, inputs.length);
+        
+        if (/^\d+$/.test(pasteData)) {
+            pasteData.split('').forEach((char, i) => {
+            if (inputs[i]) {
+                inputs[i].value = char;
+            }
+        });
+            const lastFilledIndex = Math.min(pasteData.length, inputs.length - 1);
+            inputs[lastFilledIndex].focus();
+        }
+        });
+    });
+
+    function esconderErro() {
+        mensagemErro.classList.remove('visivel');
+    }
+
+    function validarCodigo(e) {
+        e.preventDefault();
+    
+        let codigoDigitado = "";
+        inputs.forEach(input => {
+        codigoDigitado += input.value;
+    });
+
+        if (codigoDigitado === CODIGO_CORRETO) {
+        window.location.href = "redefinir.html";
+    } else {
+        mensagemErro.classList.add('visivel');
+        }
+    }
+</script>
+
+</body>
+</html>

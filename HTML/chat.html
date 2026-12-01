@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Interface</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/chat.css">
+</head>
+<body>
+
+  <div class="chat-container">
+    <header class="chat-header">
+      <div class="header-left">
+        <a href="#" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+        <img src="../imgs/pessoal.jpg" alt="Foto de Perfil" class="profile-pic">
+        <h1 class="user-name">Pessoa</h1>
+      </div>
+      <button class="report-btn" id="reportBtn">
+        Denunciar <i class="fa-solid fa-triangle-exclamation"></i>
+      </button>
+    </header>
+
+    <!-- Área de mensagens agora vazia por padrão -->
+    <main class="chat-body" id="chatBody"></main>
+
+    <footer class="chat-footer">
+      <form class="input-wrapper" id="chatForm">
+        <input type="text" id="messageInput" placeholder="Digite uma mensagem..." autocomplete="off">
+        <div class="input-actions">
+          <button type="button" class="attach-btn"><i class="fa-solid fa-link"></i></button>
+          <button type="submit" class="send-btn"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </form>
+    </footer>
+  </div>
+
+  <script src="../js/chat.js"></script>
+</body>
+</html>

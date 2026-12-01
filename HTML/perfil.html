@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1200">
+  <title>Perfil do Usuário</title>
+  <link rel="stylesheet" href="../assets/perfil.css">
+</head>
+<body>
+
+  <div class="canvas">
+    <!-- Banner cinza superior -->
+    <header class="banner">
+      <div class="camera-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#604118" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Foto de perfil pessoal sobreposta -->
+    <div class="avatar-wrapper">
+      <img src="../imgs/pessoal.jpg" alt="Foto de Perfil" class="avatar-img">
+    </div>
+
+    <!-- Container Marrom (#826143) -->
+    <main class="main-card">
+
+      <!-- Topo: Título USUÁRIO e Seta -->
+      <div class="user-header">
+        <h1 class="user-title">USUÁRIO</h1>
+        <button class="arrow-btn" aria-label="Avançar">&#8594;</button>
+      </div>
+
+      <!-- Badge de Data -->
+      <div class="date-badge">
+        <span class="date-label">Data de entrada:</span>
+        <div class="date-value">19/05/2026</div>
+      </div>
+
+      <!-- Conteúdo dividido -->
+      <div class="content-grid">
+
+        <!-- Esquerda: Descrição -->
+        <section class="description-section">
+          <div class="tag-title">Descrição</div>
+          <p class="description-text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec non est facilisis, eleifend lorem at, euismod nulla. Duis tortor sapien, congue et porttitor a, tincidunt nec orci. Vestibulum justo enim, vulputate ac ullamcorper quis, ornare non orci. Etiam et nisl ultricies, dapibus dui et, dapibus lacus. Aliquam eget metus in dui molestie lacinia. Nunc convallis justo lacinia eros porttitor blandit. Proin pellentesque vulputate erat, ac vestibulum velit. Sed id dignissim tellus. Integer viverra ligula lacus, a aliquet est dapibus vitae.
+          </p>
+        </section>
+
+        <!-- Direita: Conversas Recentes -->
+        <section class="chats-section">
+          <h2 class="chats-title">CONVERSAS RECENTES</h2>
+
+          <article class="person-card">
+            <div class="person-header">
+              <img src="../imgs/perfil1.jpg" alt="Pessoa" class="person-avatar">
+              <span class="person-name">PESSOA</span>
+            </div>
+            <p class="person-text">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec non est facilisis, eleifend lorem at, euismod nulla. Duis tortor sapien, congue et porttitor a, tincidunt nec orci. Vestibulum justo enim, vulputate ac ullamcorper quis, ornare non orci. Etiam et nisl ultricies, dapibus dui et, dapibus lacus.
+            </p>
+          </article>
+
+          <button class="btn-chat">CONVERSAR</button>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>

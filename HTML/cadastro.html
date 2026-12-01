@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro</title>
+  <link rel="stylesheet" href="../assets/style2.css">
+
+  <style>
+    /* Overlay escuro e desfocado cobrindo a tela */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    /* Container do Modal */
+    .modal-container {
+      background-color: #dcdcdc;
+      width: 90%;
+      max-width: 650px;
+      padding: 35px 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .modal-titulo {
+      margin: 0 0 15px 0;
+      font-size: 28px;
+      font-weight: normal;
+      letter-spacing: 2px;
+      color: #111;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .modal-texto {
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 15px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #222;
+      text-align: justify;
+      margin-bottom: 20px;
+    }
+
+    .modal-texto::-webkit-scrollbar {
+      width: 8px;
+    }
+    .modal-texto::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 4px;
+    }
+    .modal-texto::-webkit-scrollbar-thumb {
+      background: #a0a0a0;
+      border-radius: 4px;
+    }
+
+    .modal-concordo {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 25px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #222;
+      user-select: none;
+    }
+
+    .modal-concordo input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      accent-color: #333;
+    }
+
+    .modal-botoes {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      gap: 20px;
+    }
+
+    .btn-termos {
+      flex: 1;
+      padding: 14px 0;
+      border: 1px solid #70471b;
+      border-radius: 8px;
+      background-color: #a46d2a;
+      color: #ffffff;
+      font-size: 20px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-termos:hover {
+      background-color: #8c5b20;
+    }
+
+    .btn-termos:disabled {
+      background-color: #c4a277;
+      border-color: #a88860;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MODAL DE TERMOS DE USO -->
+  <div class="modal-overlay" id="modalTermos" style="display: none;">
+    <div class="modal-container">
+      <h2 class="modal-titulo">TERMOS</h2>
+      
+      <div class="modal-texto">
+        <p>Estes Termos de Uso regem o acesso e a utilização do sistema de moderação automatizada por inteligência artificial, desenvolvido para identificar, registrar e coibir manifestações preconceituosas, discriminatórias ou contrárias às diretrizes de nossa comunidade. Ao utilizar a plataforma onde este sistema está integrado, você declara que leu, compreendeu e concorda integralmente com as disposições a seguir. O nosso bot utiliza algoritmos avançados de processamento de linguagem natural para escanear ativamente as mensagens trocadas no ambiente, com o foco principal de identificar termos, expressões ou contextos que configurem qualquer tipo de preconceito — como racismo, homofobia, misoginia, xenofobia, intolerância religiosa, entre outros — ou violações graves das regras de convivência. Sempre que uma infração é detectada com grau de certeza concreta, sendo validada por critérios estritos de contexto e severidade, o sistema automaticamente isola e armazena o fragmento exato da conversa. Este fragmento serve como uma prova material indispensável para fins de auditoria e para a fundamentação de eventuais sanções.</p>
+        
+        <p>Em conformidade com a legislação vigente de proteção de dados (LGPD), o sistema opera sob o princípio da minimização, coletando estritamente os trechos das conversas que contenham a infração detectada, acompanhados de metadados fundamentais como a identificação do usuário, a data, a hora e o canal da mensagem. Todos os dados coletados destinam-se exclusivamente à moderação de conteúdo, à aplicação justa de penalidades e à garantia da segurança de todo o ambiente virtual. Estas provas concretas são devidamente criptografadas e mantidas em um servidor seguro, com acesso estritamente limitado à equipe de moderação e aos administradores autorizados, sendo retidas apenas pelo período necessário para o cumprimento de obrigações legais, regulatórias ou para a defesa da plataforma em eventuais disputas. Ao aceitar este acordo, o usuário compromete-se formalmente a não utilizar linguagem preconceituosa, ofensiva ou discriminatória em nenhuma hipótese.</p>
+        
+        <p>Prezando pela transparência e pelo direito à ampla defesa, o usuário será notificado sempre que o bot registrar uma infração vinculada à sua conta, tendo acesso a um resumo do motivo que gerou a autuação, desde que o compartilhamento dessa informação seja seguro. Caso o usuário considere que uma infração foi apontada de forma incorreta pelo sistema, tratando-se de um erro de interpretação ou falso positivo, ele terá assegurado o direito de solicitar a revisão humana da penalidade através do canal de suporte oficial. Uma vez comprovada a infração por meio da prova concreta capturada, os administradores da comunidade poderão aplicar sanções proporcionais à gravidade do ato. Estas medidas corretivas podem variar desde uma advertência formal e o silenciamento temporário da conta, até a suspensão ou o banimento permanente e irrevogável da plataforma em casos de extrema gravidade, reincidência ou manifestações explícitas de crimes de ódio. Adicionalmente, em situações que configurem crime previsto na legislação penal, as provas armazenadas poderão e serão disponibilizadas às autoridades policiais e judiciais competentes.</p>
+        
+        <p>É importante ressaltar que, embora o sistema opere com base em inteligência artificial e adote critérios rigorosos de validação de linguagem, ele não substitui integralmente a avaliação e o bom senso humano, especialmente em casos de extrema ambiguidade, gírias regionais ou ironias. Por este motivo, a plataforma não se responsabiliza por eventuais falhas interpretativas do bot no momento da detecção, mas garante a manutenção de canais de contestação sempre abertos para a correção ágil de qualquer equívoco. Por fim, estes Termos de Uso poderão ser atualizados e revisados periodicamente para refletir melhorias técnicas no sistema de rastreamento ou para garantir adequações legais necessárias, sendo todos os usuários devidamente notificados com antecedência sobre quaisquer mudanças relevantes que afetem seus direitos e deveres na plataforma.</p>
+      </div>
+
+      <label class="modal-concordo">
+        <input type="checkbox" id="chkConcordo">
+        CONCORDO
+      </label>
+
+      <div class="modal-botoes">
+        <button type="button" class="btn-termos" id="btnAceitar" disabled onclick="submeterCadastro()">ACEITAR</button>
+        <button type="button" class="btn-termos" onclick="fecharTermos()">RECUSAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEU LAYOUT ORIGINAL DE CADASTRO -->
+  <div class="caixa-cadastro">
+    <h1>CADASTRO</h1>
+
+    <form id="formCadastro" action="processa_cadastro.php" method="POST" onsubmit="abrirTermos(event)">
+      <div class="linha">
+        <input type="text" name="nome" placeholder="Nome de usuário" class="input-maior" required>
+        <input type="date" name="data_nascimento" class="input-menor" required>
+      </div>
+
+      <div class="linha">
+        <input type="email" name="email" placeholder="E-mail" class="input-full" required>
+      </div>
+
+      <div class="linha">
+        <input type="password" name="senha" placeholder="Senha" required>
+        <input type="password" name="confirmar_senha" placeholder="Confirmar Senha" required>
+      </div>
+
+      <div class="area-botao">
+        <button type="submit" class="btn-cadastrar">CADASTRAR</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+  const chkConcordo = document.getElementById('chkConcordo');
+  const btnAceitar = document.getElementById('btnAceitar');
+  const modalTermos = document.getElementById('modalTermos');
+  const formCadastro = document.getElementById('formCadastro');
+
+  // Habilita o botão ACEITAR ao marcar o checkbox
+  chkConcordo.addEventListener('change', function() {
+    btnAceitar.disabled = !this.checked;
+  });
+
+  // Abre a modal sem enviar o formulário
+  function abrirTermos(event) {
+    event.preventDefault();
+    modalTermos.style.display = 'flex';
+  }
+
+  // Esconde a modal caso clique em RECUSAR
+  function fecharTermos() {
+    modalTermos.style.display = 'none';
+  }
+
+  // Submete o formulário removendo a trava do 'onsubmit' e redireciona
+  function submeterCadastro() {
+    // 1. Remove o listener que abre a modal novamente para evitar o loop
+    formCadastro.onsubmit = null; 
+
+    // 2. Envia os dados para o processa_cadastro.php via AJAX
+    const formData = new FormData(formCadastro);
+    
+    fetch(formCadastro.action, {
+      method: 'POST',
+      body: formData
+    })
+    .then(() => {
+      // 3. Assim que os dados forem enviados, vai direto para o login.php
+      window.location.href = 'login.php';
+    })
+    .catch(err => {
+      // Caso dê qualquer erro de rede, ainda assim força o redirecionamento para o login
+      window.location.href = 'login.php';
+    });
+  }
+</script> 
+

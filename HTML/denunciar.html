@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Denunciar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/denunciar.css">
+</head>
+<body>
+
+  <div class="denuncia-container">
+    <!-- Seção Esquerda (Formulário) -->
+    <main class="left-section">
+      <a href="javascript:history.back()" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+
+      <form class="denuncia-form" id="denunciaForm">
+        <div class="input-group">
+          <input type="text" placeholder="Pessoa" id="pessoaInput">
+        </div>
+
+        <div class="input-group">
+          <input type="text" placeholder="O que fez" id="oqueFezInput">
+        </div>
+
+        <div class="input-group">
+          <textarea placeholder="Descrição" id="descricaoInput" rows="5"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">ENVIAR</button>
+      </form>
+    </main>
+
+    <!-- Seção Direita (Perfil e Frases) -->
+    <aside class="right-section">
+      <div class="profile-box">
+        <img src="../imgs/pessoal.jpg" alt="Foto de Perfil" class="profile-pic">
+        <h2 class="user-name">PESSOA</h2>
+      </div>
+
+      <div class="frases-header">
+        FRASES
+      </div>
+
+      <div class="frases-list">
+        <div class="frase-item">
+          <div class="warning-circle">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <p>Nunc interdum lectus at nulla congue condimentum. Cras tristique ligula et maximus tempus. Ut nec dignissim eros.</p>
+        </div>
+
+        <div class="frase-item">
+          <div class="warning-circle">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <p>Nunc interdum lectus at nulla congue condimentum. Cras tristique ligula et maximus tempus. Ut nec dignissim eros.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../js/denunciar.js"></script>
+</body>
+</html>

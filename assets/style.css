@@ -1,0 +1,282 @@
+/* ==========================================================================
+   1. IMPORTAÇÃO DE FONTES E RESET
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Atlantic Cruise';
+  src: url('../fonts/AtlanticCruise.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'MADE Tommy Soft';
+  src: url('../fonts/MADETommySoft.ttf') format('truetype');
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  background-color: #e2e2e2;
+  font-family: 'MADE Tommy Soft', sans-serif;
+}
+
+/* ==========================================================================
+   2. ESTRUTURA DO PAINEL ESQUERDO
+   ========================================================================== */
+
+.left-panel {
+  flex: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  width: 840px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.title-box {
+  width: 420px;
+  height: 70px;
+  background-color: #826143;
+  border: 3px solid #604118;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  color: #ffffff;
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.profile-top {
+  width: 128.74px;
+  height: 128px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  object-fit: cover;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   3. CARDS DE PESSOAS
+   ========================================================================== */
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  width: 840px;
+  height: 126px;
+  background-color: #826143;
+  border: 3px solid #604118;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.card-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.card-img {
+  width: 128.74px;
+  height: 128px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  object-fit: cover;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  margin-top: -10px;
+}
+
+.card-name {
+  color: #ffffff;
+  font-size: 32px;
+  font-family: 'MADE Tommy Soft', sans-serif;
+}
+
+/* ==========================================================================
+   4. INDICADORES DE NÍVEL
+   ========================================================================== */
+
+.level-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.level-text {
+  color: #ffffff;
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 24px;
+}
+
+.level-icon-circle {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background-color: #cccccc;
+  display: inline-block;
+}
+
+.level-icon-circle.gold {
+  background-color: #c09347;
+}
+
+.level-icon-alert {
+  width: 0;
+  height: 0;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 55px solid #ffffff;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.level-icon-alert::after {
+  content: "!";
+  position: absolute;
+  top: 15px;
+  font-family: sans-serif;
+  font-weight: bold;
+  color: #826143;
+  font-size: 28px;
+}
+
+/* ==========================================================================
+   5. BOTÃO DE AÇÃO "CONVERSAR" (OCULTO/SELECIONADO)
+   ========================================================================== */
+
+/* Esconde o botão por padrão */
+.card .btn-action {
+  display: none;
+  position: relative;
+  padding: 2px;
+  font-family: 'Atlantic Cruise', sans-serif;
+  font-size: 18px;
+  color: #ffffff;
+  background-color: transparent;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  outline: none;
+  margin-left: auto;
+  margin-right: 20px;
+  box-shadow: 0 10px 20px rgba(43, 20, 4, 0.3);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Exibe somente no card selecionado */
+.card.selected .btn-action {
+  display: inline-block;
+}
+
+.btn-action:hover {
+  transform: scale(1.05);
+}
+
+.btn-action:active {
+  transform: scale(0.95);
+}
+
+/* Gradiente de Borda em Tons de Marrom */
+.btn-action .border-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(90deg, #604118, #c09347, #826143);
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.btn-action:hover .border-glow {
+  opacity: 1;
+}
+
+/* Fundo do Botão (Marrom Escuro) */
+.btn-action .btn-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background-color: #2b1404;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-action:hover .btn-content {
+  border-color: transparent;
+}
+
+.btn-action .btn-content span,
+.btn-action .arrow-icon {
+  transition: transform 0.5s ease;
+}
+
+.btn-action .arrow-icon {
+  width: 20px;
+  height: 20px;
+  fill: #ffffff;
+}
+
+.btn-action:hover .btn-content span,
+.btn-action:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   6. PAINEL LATERAL DIREITO
+   ========================================================================== */
+
+.right-panel {
+  width: 380px;
+  background-color: #604118;
+  padding: 30px 20px;
+}
+
+.search-box {
+  width: 100%;
+  height: 55px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: 18px;
+  padding: 0 20px;
+  color: #ffffff;
+  font-size: 20px;
+  outline: none;
+  font-family: 'MADE Tommy Soft', sans-serif;
+}
+
+.search-box::placeholder {
+  color: #e0e0e0;
+}
+
+
+/* style.css q eh da pagina la q eu fiz antes
+
