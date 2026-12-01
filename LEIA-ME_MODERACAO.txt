@@ -1,0 +1,21 @@
+BOT DE MODERAÇÃO - COMO INSTALAR
+1) No phpMyAdmin, selecione o banco "banco_textbox" e execute sql/moderacao.sql
+2) Crie um administrador (terminal, dentro de HTML/admin):
+   php criar_admin.php "Seu Nome" seu@email.com SuaSenhaForte123
+3) Painel dos admins: /HTML/admin/login.php
+4) Os usuários conversam em HTML/chat.php?id=ID (o link "Conversar" já aponta para ele).
+Fluxo: mensagem enviada -> bot analisa -> se risco >= 40 abre alerta -> admin analisa
+-> (falso positivo | confirmado | encaminhado à polícia) -> relatório imprimível.
+
+=== CENTRAL DA EMPRESA + COLETA DE EVIDÊNCIAS (novo) ===
+1) No phpMyAdmin, execute também sql/empresa.sql (depois de moderacao.sql).
+2) A partir daí o site registra IP e navegador no cadastro, login e envio de mensagens.
+3) Quando o bot abre um alerta, ele coleta nome, e-mail, IPs, a conversa e gera PRINTS (PNG)
+   e entrega tudo como "dossiê" em /HTML/empresa/index.php (mesmo login dos admins).
+4) O analista revisa -> Aprova -> "Registrar envio à polícia". Só então ficam disponíveis o relatório
+   (imprimir/PDF, com os prints) e o pacote ZIP (relatório + prints + JSON + hashes SHA-256).
+   O sistema NÃO envia nada sozinho à polícia: o analista entrega o pacote ao órgão (delegacia/DRCC).
+5) Requisitos PHP: extensões gd (prints) e zip (pacote). Prints ficam em HTML/empresa/provas (bloqueada via .htaccess).
+DEMONSTRAÇÃO: em HTML/demo -> php popular_demo.php   (usa 2 adultos do banco; mensagens e IPs fictícios)
+              php popular_demo.php --limpar           (apaga tudo da demo)
+Aviso de privacidade: informe no termos.html que IP e dispositivo são registrados (LGPD / Marco Civil).
